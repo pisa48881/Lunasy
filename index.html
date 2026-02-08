@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Lunasy — официальный сайт</title>
+
+<style>
+* { box-sizing: border-box; font-family: Consolas, monospace; }
+
+body {
+    margin: 0;
+    background: linear-gradient(120deg,#000,#eee,#000);
+    background-size: 400% 400%;
+    animation: bg 20s ease infinite;
+    color: #111;
+}
+
+@keyframes bg {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ===== HEADER ===== */
+header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    background: rgba(255,255,255,.95);
+    border-bottom: 1px solid #0002;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    color: #000; /* Чёрный логотип */
+}
+
+.l-wrapper {
+    position: relative;
+}
+
+.l-wrapper img {
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    width: 55px;
+    animation: hat 3s ease-in-out infinite;
+}
+@keyframes hat {
+    0%{transform:rotate(-20deg)}
+    50%{transform:rotate(-5deg)}
+    100%{transform:rotate(-20deg)}
+}
+
+/* ===== MAIN ===== */
+main {
+    max-width: 850px;
+    margin: 140px auto 60px;
+    padding: 0 40px;
+}
+
+.box {
+    background: rgba(245,245,245,.9);
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 30px;
+    border: 1px solid #0002;
+}
+
+button.action {
+    background: linear-gradient(135deg,#444,#111);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 28px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+    margin-right: 10px;
+}
+button.action:hover { transform: scale(1.05); }
+
+/* ===== OVERLAY ===== */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* ===== MENU ===== */
+#menu {
+    width: 760px;
+    height: 480px;
+    background: linear-gradient(145deg,#111,#1b1b1b);
+    border-radius: 14px;
+    display: flex;
+    color: #ddd;
+    box-shadow: 0 0 40px #000;
+    position: relative;
+}
+
+.sidebar {
+    width: 180px;
+    background: #0e0e0e;
+    border-right: 1px solid #222;
+    padding: 15px;
+}
+
+.sidebar h2 {
+    margin: 0 0 15px;
+    color: #fff;
+}
+
+.tab {
+    padding: 10px;
+    margin-bottom: 6px;
+    background: #141414;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.tab.active, .tab:hover {
+    background: #1f1f1f;
+}
+
+.content {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #222;
+}
+
+.toggle {
+    width: 42px;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+}
+.toggle::after {
+    content:"";
+    width: 16px;
+    height: 16px;
+    background: #aaa;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; left: 2px;
+    transition: .2s;
+}
+.toggle.on {
+    background: #4caf50;
+}
+.toggle.on::after {
+    left: 24px;
+    background: #fff;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    color: #aaa;
+}
+input[type=range] { width: 140px; }
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<span class="l-wrapper">
+<img src="santa-hat.png" alt="шапка">
+L
+</span>unasy
+</div>
+</header>
+
+<main>
+
+<div class="box">
+<h2>Описание</h2>
+<p>
+<b>Lunasy</b> — современный инструмент для Standoff 2, ориентированный на визуальный контроль,
+удобные настройки и стабильную работу на любых ПК.
+</p>
+</div>
+
+<div class="box">
+<h2>Доступ</h2>
+<button class="action"
+onclick="location.href='https://drive.google.com/file/d/1Z734iT2IXRe5kLitmkRxZAqBYf_2lFUw/view?usp=drive_link'">
+Скачать
+</button>
+
+<button class="action" onclick="openMenu()">Осмотреть чит</button>
+
+<p style="margin-top:15px"><b>Пароль:</b> 55402</p>
+</div>
+
+<!-- SOFT MENU BLOCKS -->
+<div class="box">
+  <h2>Версия софта</h2>
+  <p>Текущая версия Lunasy: <b>v2.3.1</b></p>
+  <p>Дата последнего обновления: <b>08.02.2026</b></p>
+</div>
+
+<div class="box">
+  <h2>Советы по настройке</h2>
+  <ul>
+    <li>Для плавного прицела используйте Smooth около 50–60%</li>
+    <li>FOV лучше держать на 90–100 для комфортного обзора</li>
+    <li>Wallshot включайте только на коротких дистанциях</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>Быстрые клавиши</h2>
+  <p>Вы можете назначить горячие клавиши для включения/выключения функций прямо в программе через вкладку Misc → Keybinds.</p>
+</div>
+
+</main>
+
+<!-- FAKE MENU -->
+<div id="overlay">
+<div id="menu">
+<div class="close" onclick="closeMenu()">✕</div>
+
+<div class="sidebar">
+<h2>Lunasy</h2>
+<div class="tab active" onclick="openTab('aim',this)">Aim</div>
+<div class="tab" onclick="openTab('visual',this)">Visuals</div>
+<div class="tab" onclick="openTab('misc',this)">Misc</div>
+</div>
+
+<div class="content">
+<div class="section active" id="aim">
+<div class="option"><span>FOV Control</span><input type="range"></div>
+<div class="option"><span>Smooth</span><input type="range"></div>
+<div class="option"><span>Wallshot</span><div class="toggle"></div></div>
+<div class="option"><span>Trigger Bot (Knife)</span><div class="toggle"></div></div>
+<div class="option"><span>No Recoil</span><div class="toggle"></div></div>
+<div class="option"><span>Auto Fire</span><div class="toggle"></div></div>
+</div>
+
+<div class="section" id="visual">
+<div class="option"><span>Distance to Enemies</span><div class="toggle"></div></div>
+<div class="option"><span>HP Bars</span><div class="toggle"></div></div>
+<div class="option"><span>Skeletons</span><div class="toggle"></div></div>
+<div class="option"><span>Chams</span><div class="toggle"></div></div>
+<div class="option"><span>Weapon ESP</span><div class="toggle"></div></div>
+<div class="option"><span>Lines to Enemies</span><div class="toggle"></div></div>
+<div class="option"><span>Glow</span><div class="toggle"></div></div>
+<div class="option"><span>Nicknames</span><div class="toggle"></div></div>
+</div>
+
+<div class="section" id="misc">
+<div class="option"><span>Anti-Cheat Protection</span><div class="toggle"></div></div>
+<div class="option"><span>Keybinds</span><div class="toggle"></div></div>
+<div class="option"><span>Speed Hack</span><div class="toggle"></div></div>
+<div class="option"><span>Fly</span><div class="toggle"></div></div>
+<div class="option"><span>Infinite Ammo</span><div class="toggle"></div></div>
+<div class="option"><span>Grenade Helper</span><div class="toggle"></div></div>
+<div class="option"><span>No Smoke</span><div class="toggle"></div></div>
+<div class="option"><span>No Flash</span><div class="toggle"></div></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+function openMenu(){ document.getElementById('overlay').style.display='flex'; }
+function closeMenu(){ document.getElementById('overlay').style.display='none'; }
+
+function openTab(id,el){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ el.classList.add('active');
+ document.getElementById(id).classList.add('active');
+}
+
+document.querySelectorAll('.toggle').forEach(t=>{
+ t.onclick=()=>t.classList.toggle('on');
+});
+</script>
+
+</body>
+</html>
